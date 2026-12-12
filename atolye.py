@@ -1,6 +1,4 @@
-#@title GitHub için yeni mesajları içeren sürümü göster · acik-mesaj
-# Yalnızca bu hücrenin çıktısını GitHub’a aktarın.
-print(r"""# A1 • Bir ekip bir satır tutar. Kişi sayısı üçüncü alandadır.
+# A1 • Bir ekip bir satır tutar. Kişi sayısı üçüncü alandadır.
 def dolu_sayisi(kayitlar):
     toplam = 0
     for kayit in kayitlar:
@@ -115,4 +113,4 @@ def kayit_ekle_b(kayitlar, kod, ekip, adet, kapasite):
     return "Kayıt alındı."
 
 
-menu(kayit_ekle_b, 10)""")
+menu(kayit_ekle_b, 10)
