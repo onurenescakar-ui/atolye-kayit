@@ -1,4 +1,6 @@
-# A1 • Bir ekip bir satır tutar. Kişi sayısı üçüncü alandadır.
+#@title GitHub için yeni mesajları içeren sürümü göster · acik-mesaj
+# Yalnızca bu hücrenin çıktısını GitHub’a aktarın.
+print(r"""# A1 • Bir ekip bir satır tutar. Kişi sayısı üçüncü alandadır.
 def dolu_sayisi(kayitlar):
     toplam = 0
     for kayit in kayitlar:
@@ -87,4 +89,30 @@ def menu(ekle, kapasite):
             print("0, 1, 2, 3 veya 4 seçin.")
 
 
-menu(kayit_ekle, 10)
+# B • Aynı karar, daha açıklayıcı ret mesajı.
+def kayit_ekle_b(kayitlar, kod, ekip, adet, kapasite):
+    kod = kod.strip().upper()
+    ekip = ekip.strip()
+    adet = adet.strip()
+
+    if not kod or not ekip:
+        return "Kod ve ekip adı gerekli."
+    if not adet.isdecimal() or len(adet) > 2:
+        return "1 ile 99 arasında bir tam sayı girin."
+    kisi = int(adet)
+    if kisi < 1:
+        return "1 ile 99 arasında bir tam sayı girin."
+    if ekip_bul(kayitlar, kod) is not None:
+        return "Bu kod zaten kayıtlı."
+
+    kalan = kapasite - dolu_sayisi(kayitlar)
+    if kalan == 0:
+        return "Kontenjan dolu."
+    if kisi > kalan:
+        return f"Kalan yer: {kalan}. Eksik yer: {kisi - kalan}."
+
+    kayitlar.append([kod, ekip, kisi])
+    return "Kayıt alındı."
+
+
+menu(kayit_ekle_b, 10)""")
